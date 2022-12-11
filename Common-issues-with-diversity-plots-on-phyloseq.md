@@ -186,4 +186,5 @@ plot_ordination(prok_ra, bac_pcoa_w, type = "samples") +
     coord_fixed(sqrt(evals_w[2] / evals_w[1]))
 ```
 
-<img src="(https://user-images.githubusercontent.com/4457601/206925915-9d9ded75-4feb-4ae0-b09c-6af2d33f2fc2.png" width="70%"/>
+<img src="https://user-images.githubusercontent.com/4457601/206925915-9d9ded75-4feb-4ae0-b09c-6af2d33f2fc2.png" width="70%"/>
+
