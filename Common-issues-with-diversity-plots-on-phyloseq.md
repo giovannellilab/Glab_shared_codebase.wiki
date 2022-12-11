@@ -2,7 +2,7 @@ Here a list of snippets used to solve common issues with diversity plots while u
 
 
 ***
-### Required libraries
+## Required libraries
 
 Required libraries for the basic phyloseq analysis include the following:
 
@@ -35,11 +35,11 @@ theme_glab(base_size = 20) +
 theme(legend.position = "right")
 ```
 
-<img scr="https://user-images.githubusercontent.com/4457601/206921093-75caab6d-8047-4565-91ae-f8d3aed7cec7.png" alt="drawing" width="70%"/>
+<img src="https://user-images.githubusercontent.com/4457601/206921093-75caab6d-8047-4565-91ae-f8d3aed7cec7.png" alt="drawing" width="70%"/>
 
 
 ***
-### Getting the stacked barplot to 100%
+## Getting the stacked barplot to 100%
 
 To get the staked barplot to show the full 100% be sure to use `NArm=FALSE` when doing your `tax_glom`
 
@@ -53,7 +53,7 @@ prok_ra_phyla = tax_glom(prok_ra, "Phylum", NArm = FALSE)
 ```
 
 ***
-### Getting taxa below a selected abundance to show as _Other_ on the barplot
+## Getting taxa below a selected abundance to show as _Other_ on the barplot
 
 This will merge your taxa with abundances below a threshold abundance to be shown as _Other_ category on the barplot. Remember that you are creating a parallel phyloseq object for this. An alternative solution would be to use `tidyverse` package to `psmelt` your phyloseq object and use regular `ggplot2` functions. In this case `gghighlight` might be used.
 
@@ -83,7 +83,7 @@ prok_ra_dom_class <- merge_low_abundance(prok_ra_class, threshold=0.01) # merge 
 <img src="https://user-images.githubusercontent.com/4457601/206917450-15a43aa5-7f77-4b17-88d0-7c84e2a139cb.png" alt="drawing" width="70%"/>
 
 ***
-### Use a custom palette for your barplot
+## Use a custom palette for your barplot
 
 This will give you the opportunity to use a custom palette for your barplot. It is better used when you have a limited number of taxa to show (or you have merged low abundance taxa as described above) and you will need to use consistent colors for other type of plots. A comprehensive list of all the palettes available in R can be found [here](https://github.com/EmilHvitfeldt/r-color-palettes).
 
