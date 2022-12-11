@@ -136,11 +136,11 @@ plot_ordination(prok_ra, bac_pcoa_w, type = "samples") +
 ```
 <img src="https://user-images.githubusercontent.com/4457601/206922625-1e201fc3-da22-487e-ae8f-a25da0b6a395.png" width="70%"/>
 
-## Plotting vector fitting lines on ordination (ggplot method)
+## Plotting ellipses and centroids for each group (ggplot method)
 
 ```
 # Pure phyloseq solution
-plot_ordination(prok_ra, bac_pcoa_w, type = "samples") +
+plot_ordination(prok_ra, prok_ord, type = "samples") +
 
     geom_point(aes(fill=area), shape=21, size=5) +
     stat_ellipse(aes(color=area), type="norm", linetype=2 , show.legend=FALSE, level=0.95) +
@@ -159,7 +159,7 @@ plot_ordination(prok_ra, bac_pcoa_w, type = "samples") +
 
 <img src="https://user-images.githubusercontent.com/4457601/206925790-dde44d47-f535-4a26-b0f1-6c8b4d0bf7ac.png" width="70%"/>
 
-## Plotting vector fitting lines on ordination (galt method) - preferred
+## Plotting ellipses and centroids for each group  (galt method) - preferred
 
 This is the preferred way to accomplish this in the lab. Requires the `ggalt` library. The results gives you the centroid of each group and the bounding boxes similar to the `ordihull` command in `vegan`.
 
@@ -168,7 +168,7 @@ library(ggalt)
 ```
 ```
 # With ggalt - preferred methods for adding centroids and bouding boxes similar to ordihull in vegan
-plot_ordination(prok_ra, bac_pcoa_w, type = "samples") +
+plot_ordination(prok_ra, prok_ord, type = "samples") +
 
     geom_point(aes(fill=area), shape=21, size=5) +
     stat_conf_ellipse(aes(color=area), linetype=2 , show.legend=FALSE, level=0.95) +
@@ -188,3 +188,36 @@ plot_ordination(prok_ra, bac_pcoa_w, type = "samples") +
 
 <img src="https://user-images.githubusercontent.com/4457601/206925915-9d9ded75-4feb-4ae0-b09c-6af2d33f2fc2.png" width="70%"/>
 
+## Plotting vector fitting onto phyloseq ordination
+
+This assumes you have a `phyloseq` ordination called prok_ord as above and an environmental fitting object of the class `envifit` from `vegan` called `env_fitting`.
+
+```
+## Extract the vectors to be plotted
+env.scrs <- as.data.frame(scores(env_fitting, display = "vectors"))
+env.scrs <- cbind(env.scrs, variable = rownames(env.scrs))
+
+env.scrs <- cbind(env.scrs, pval = env_fitting$vectors$pvals) # add pvalues to dataframe
+sig.env.scrs <- subset(env.scrs, pval<=0.05) #subset data to show variables significant at 0.05. change to the wanted value
+
+plot_ordination(prok_ra, bac_pcoa_w, type = "samples") +
+
+    geom_point(aes(fill=area), shape=21, size=5) +
+    geom_text_repel(aes(label=station), color="#666666") +
+
+     coord_fixed() + ## need aspect ratio of 1!
+
+    geom_segment(data = sig.env.scrs,
+               aes(x = 0, xend = Axis.1, y = 0, yend = Axis.2),
+               arrow = arrow(length = unit(0.25, "cm")), colour = "grey") +
+    geom_text_repel(data = sig.env.scrs, aes(x = Axis.1, y = Axis.2, label = variable),
+            size = 4, color="#333333")+
+
+    scale_fill_discrete(labels = c("Baia Terranova", "Ross Sea")) +
+    
+    labs(fill = "Sampling area",
+        caption = 'Giovannelli Lab / @d_giovannelli') + 
+
+    theme_glab(base_size = 20) +
+    coord_fixed(sqrt(evals_w[2] / evals_w[1]))
+```
