@@ -221,3 +221,12 @@ plot_ordination(prok_ra, bac_pcoa_w, type = "samples") +
     theme_glab(base_size = 20) +
     coord_fixed(sqrt(evals_w[2] / evals_w[1]))
 ```
+
+<img src="https://user-images.githubusercontent.com/4457601/206929705-8a862131-a5d5-46ae-972e-8fca11ff5f29.png" width="70%"/>
+
+If the arrows are too long compared to the scatter of the sites, you can just scale down their coordinates, as in the example below, by a factor 2 or more:
+
+```
+sig.env.scrs[,1]<-sig.env.scrs[,1]/2
+sig.env.scrs[,2]<-sig.env.scrs[,2]/2
+```
