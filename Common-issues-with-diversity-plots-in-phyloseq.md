@@ -225,7 +225,7 @@ plot_ordination(prok_ra, bac_pcoa_w, type = "samples") +
 <img src="https://user-images.githubusercontent.com/4457601/206929705-8a862131-a5d5-46ae-972e-8fca11ff5f29.png" width="70%"/>
 
 If the arrows are too long compared to the scatter of the sites, you can just scale down their coordinates, directly in the plot by dividing the xend and yend coordinates for the arrows and the labels by the same value.
-```
+
 
 ## Plotting GAM isosurface lines onto phyloseq ordination
 
