@@ -226,3 +226,7 @@ plot_ordination(prok_ra, bac_pcoa_w, type = "samples") +
 
 If the arrows are too long compared to the scatter of the sites, you can just scale down their coordinates, directly in the plot by dividing the xend and yend coordinates for the arrows and the labels by the same value.
 ```
+
+## Plotting GAM isosurface lines onto phyloseq ordination
+
+This assumes you have a `phyloseq` ordination called prok_ord as above and want to plot a variable called `var1` from you `env_dataset`. The method is adapted from [Chris Chizinski website](https://chrischizinski.github.io/rstats/ordisurf/).
